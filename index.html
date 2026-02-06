@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hope For All | NGO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #0d9488;
+  --teal-dark: #0f766e;
+  --teal-soft: #ccfbf1;
+  --text: #134e4a;
+  --muted: #0f766e;
+  --bg: #f0fdfa;
+  --white: #ffffff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { overflow-x: hidden; scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+
+header { background: var(--white); box-shadow: 0 2px 16px rgba(13,148,136,0.08); position: sticky; top: 0; z-index: 1000; min-height: 64px; border-bottom: 3px solid var(--teal); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; min-height: 64px; }
+.logo { font-family: 'Libre Baskerville', serif; font-size: 24px; font-weight: 700; color: var(--teal); text-decoration: none; }
+.nav { display: flex; align-items: center; gap: 6px; list-style: none; }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 14px; border-radius: 8px; transition: color 0.2s, background 0.2s; }
+.nav a:hover { color: var(--teal); background: var(--teal-soft); }
+.nav-mobile-cta { display: none; list-style: none; }
+.header-cta { flex-shrink: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background: var(--teal); color: var(--white); border: none; border-radius: 8px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.btn:hover { background: var(--teal-dark); transform: translateY(-2px); }
+.menu-btn { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; background: var(--bg); border: 1px solid #99f6e4; border-radius: 8px; cursor: pointer; padding: 10px; }
+.menu-btn span { display: block; width: 20px; height: 2px; background: var(--text); transition: transform 0.2s, opacity 0.2s; }
+.menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn.active span:nth-child(2) { opacity: 0; }
+.menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Full-bleed hero: image left, text right */
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 72vh; }
+.hero-img { background: var(--teal-soft); }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; }
+.hero-content { display: flex; flex-direction: column; justify-content: center; padding: 64px 48px; max-width: 560px; }
+.hero .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 16px; }
+.hero h1 { font-family: 'Libre Baskerville', serif; font-size: clamp(36px, 4.5vw, 48px); font-weight: 700; line-height: 1.2; margin-bottom: 20px; color: var(--text); }
+.hero p { font-size: 17px; color: var(--text); opacity: 0.9; margin-bottom: 28px; line-height: 1.75; }
+.hero-stats { display: flex; gap: 40px; margin-top: 24px; }
+.hero-stats .n { font-size: 32px; font-weight: 800; color: var(--teal); line-height: 1; }
+.hero-stats .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* Alternating full-width rows for causes */
+.cause-row { display: grid; grid-template-columns: 1fr 1fr; min-height: 380px; }
+.cause-row.reverse { direction: rtl; }
+.cause-row.reverse > * { direction: ltr; }
+.cause-row .cause-img { background: var(--teal-soft); }
+.cause-row .cause-img img { width: 100%; height: 100%; object-fit: cover; }
+.cause-row .cause-text { padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; background: var(--white); }
+.cause-row .cause-text h3 { font-family: 'Libre Baskerville', serif; font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+.cause-row .cause-text p { font-size: 16px; color: var(--muted); line-height: 1.7; }
+.cause-row .cause-text .icon { font-size: 40px; margin-bottom: 12px; }
+
+/* Horizontal impact bar */
+.impact-bar { background: var(--teal); color: var(--white); padding: 48px 32px; }
+.impact-bar .wrap { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 32px; }
+.impact-bar .stat { text-align: center; }
+.impact-bar .n { font-size: 48px; font-weight: 800; line-height: 1; }
+.impact-bar .l { font-size: 15px; opacity: 0.95; margin-top: 6px; }
+
+/* Process: single column, large step numbers */
+.process { padding: 80px 0; background: var(--bg); }
+.process h2 { font-family: 'Libre Baskerville', serif; font-size: clamp(32px, 4vw, 42px); font-weight: 700; color: var(--text); margin-bottom: 48px; text-align: center; }
+.process-list { max-width: 640px; margin: 0 auto; }
+.process-item { display: flex; gap: 32px; margin-bottom: 40px; align-items: flex-start; }
+.process-item:last-child { margin-bottom: 0; }
+.process-num { font-size: 64px; font-weight: 800; color: var(--teal-soft); line-height: 1; flex-shrink: 0; }
+.process-item h3 { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.process-item p { font-size: 16px; color: var(--muted); line-height: 1.65; }
+
+/* Asymmetric testimonials: one large, one smaller */
+.testimonials { padding: 80px 0; background: var(--white); }
+.testimonials h2 { font-family: 'Libre Baskerville', serif; font-size: clamp(32px, 4vw, 42px); font-weight: 700; color: var(--text); margin-bottom: 40px; text-align: center; }
+.test-asymmetric { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; max-width: 900px; margin: 0 auto; align-items: stretch; }
+.test-main { background: var(--teal-soft); padding: 40px 36px; border-radius: 16px; border-left: 6px solid var(--teal); display: flex; gap: 24px; align-items: flex-start; }
+.test-main .test-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 3px solid var(--teal); }
+.test-main .quote { font-size: 18px; color: var(--text); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+.test-main .name { font-weight: 700; color: var(--teal); }
+.test-main .role { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.test-side { display: flex; flex-direction: column; gap: 20px; }
+.test-small { background: var(--bg); padding: 28px 24px; border-radius: 12px; display: flex; gap: 16px; align-items: flex-start; }
+.test-small .test-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.test-small .quote { font-size: 15px; color: var(--text); line-height: 1.6; font-style: italic; margin-bottom: 12px; }
+.test-small .name { font-weight: 700; color: var(--teal); font-size: 14px; }
+
+/* FAQ two columns */
+.faq { padding: 80px 0; background: var(--bg); }
+.faq h2 { font-family: 'Libre Baskerville', serif; font-size: clamp(32px, 4vw, 42px); font-weight: 700; color: var(--text); margin-bottom: 40px; text-align: center; }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; max-width: 900px; margin: 0 auto; }
+.faq-item { background: var(--white); padding: 24px 28px; border-radius: 12px; border: 1px solid #99f6e4; }
+.faq-item h4 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+.faq-item p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+.cta-sec { background: var(--teal-dark); color: var(--white); padding: 80px 0; text-align: center; }
+.cta-sec h2 { font-family: 'Libre Baskerville', serif; font-size: clamp(32px, 4vw, 42px); font-weight: 700; margin-bottom: 14px; }
+.cta-sec p { font-size: 17px; opacity: 0.95; margin-bottom: 28px; }
+.cta-sec .btn { background: var(--white); color: var(--teal); }
+.cta-sec .btn:hover { background: var(--teal-soft); color: var(--teal-dark); }
+
+footer { background: #134e4a; color: var(--white); padding: 56px 32px 24px; }
+.footer .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+.footer .logo { color: var(--white); }
+.footer p, .footer a { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 15px; line-height: 1.75; display: block; margin-bottom: 10px; }
+.footer a:hover { color: var(--teal-soft); }
+.footer h4 { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 18px; }
+.footer .copy { text-align: center; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 13px; color: rgba(255,255,255,0.7); }
+
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-content { padding: 48px 28px; max-width: none; }
+  .cause-row, .cause-row.reverse { grid-template-columns: 1fr; direction: ltr; min-height: auto; }
+  .cause-row .cause-text { padding: 40px 28px; }
+  .cause-row .cause-img { min-height: 260px; }
+  .test-asymmetric { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .footer .wrap { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .nav { position: fixed; top: 0; left: -100%; width: min(300px, 85vw); height: 100vh; background: var(--white); flex-direction: column; align-items: stretch; padding: 80px 24px 24px; gap: 8px; transition: left 0.3s; z-index: 999; box-shadow: 4px 0 24px rgba(0,0,0,0.1); }
+  .nav.active { left: 0; }
+  .nav a { padding: 14px 16px; }
+  .nav-mobile-cta { display: block; margin-top: 16px; padding-top: 16px; border-top: 1px solid #99f6e4; }
+  .nav-mobile-cta .btn { width: 100%; }
+  .header-cta { display: none; }
+  .menu-btn { display: flex; }
+  .hero-stats { gap: 28px; }
+  .impact-bar .wrap { flex-direction: column; }
+  .footer .wrap { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#home" class="logo">Hope For All</a>
+    <ul class="nav" id="nav">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#causes">Causes</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#process">How We Work</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Donate</a></li>
+      <li class="nav-mobile-cta"><a class="btn" href="#contact">Donate</a></li>
+    </ul>
+    <div class="header-cta"><a class="btn" href="#contact">Donate</a></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80" alt="Community">
+    </div>
+    <div class="hero-content">
+      <p class="tag">Non-Governmental Organization</p>
+      <h1>Every Life Matters. Every Gift Counts.</h1>
+      <p>We work in education, health, and livelihood to give vulnerable communities a fairer chance. Your support turns into real change.</p>
+      <a class="btn" href="#causes">Our Causes</a>
+      <div class="hero-stats">
+        <div><div class="n">50K+</div><div class="l">Lives touched</div></div>
+        <div><div class="n">12</div><div class="l">Years</div></div>
+        <div><div class="n">200+</div><div class="l">Villages</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="causes">
+    <div class="cause-row">
+      <div class="cause-img">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80" alt="Education">
+      </div>
+      <div class="cause-text">
+        <span class="icon">📚</span>
+        <h3>Education</h3>
+        <p>Schools, learning centres, and scholarships for children who would otherwise drop out. We support teachers and infrastructure in underserved areas.</p>
+      </div>
+    </div>
+    <div class="cause-row reverse">
+      <div class="cause-img">
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80" alt="Health">
+      </div>
+      <div class="cause-text">
+        <span class="icon">🏥</span>
+        <h3>Health &amp; Nutrition</h3>
+        <p>Mobile health camps, maternal care, and nutrition programmes. We work with local clinics and frontline workers to reach remote communities.</p>
+      </div>
+    </div>
+    <div class="cause-row">
+      <div class="cause-img">
+        <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80" alt="Livelihood">
+      </div>
+      <div class="cause-text">
+        <span class="icon">🌾</span>
+        <h3>Livelihood</h3>
+        <p>Skill training, micro-loans, and market access for women and youth. We help families build sustainable income.</p>
+      </div>
+    </div>
+    <div class="cause-row reverse">
+      <div class="cause-img">
+        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=800&q=80" alt="Water">
+      </div>
+      <div class="cause-text">
+        <span class="icon">💧</span>
+        <h3>Water &amp; Sanitation</h3>
+        <p>Hand pumps, toilets, and hygiene awareness. We reduce disease and improve dignity in villages and schools.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact-bar" id="impact">
+    <div class="wrap">
+      <div class="stat"><div class="n">50K+</div><div class="l">Beneficiaries</div></div>
+      <div class="stat"><div class="n">200+</div><div class="l">Villages</div></div>
+      <div class="stat"><div class="n">12</div><div class="l">Years</div></div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="wrap">
+      <h2>How We Work</h2>
+      <div class="process-list">
+        <div class="process-item">
+          <div class="process-num">01</div>
+          <div>
+            <h3>Identify Need</h3>
+            <p>We work with local partners to identify villages and communities where our programmes can create the most impact.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-num">02</div>
+          <div>
+            <h3>Design &amp; Implement</h3>
+            <p>Programmes are designed with community input. We deploy staff and partners and monitor progress on the ground.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-num">03</div>
+          <div>
+            <h3>Report &amp; Improve</h3>
+            <p>We report outcomes to donors and use feedback to improve. Every rupee is accounted for and audited.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="wrap">
+      <h2>Voices from the Field</h2>
+      <div class="test-asymmetric">
+        <div class="test-main">
+          <img class="test-avatar" src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=150&q=80" alt="Village elder">
+          <div>
+            <p class="quote">"Hope For All built the school our village always needed. Our children now study in a proper building with trained teachers. We are grateful."</p>
+            <div class="name">Village elder, Bihar</div>
+            <div class="role">Education programme</div>
+          </div>
+        </div>
+          <div class="test-side">
+          <div class="test-small">
+            <img class="test-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Mother">
+            <div>
+              <p class="quote">"The health camp and nutrition programme saved my daughter. They came to us."</p>
+              <div class="name">Mother, rural MP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>How is my donation used?</h4>
+          <p>We use donations for programme delivery — education, health, livelihood, and WASH. Administrative costs are kept low and disclosed in our annual report.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Do you give tax exemption?</h4>
+          <p>Yes. Hope For All is registered. Donors receive an 80G certificate for tax exemption. We send it by email after your donation is processed.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can I visit the field?</h4>
+          <p>We organise donor visits to selected project areas. Write to us with your interest and we'll share dates and logistics.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can I give to a specific cause?</h4>
+          <p>Yes. You can designate your donation to education, health, livelihood, or water &amp; sanitation when you donate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-sec" id="contact">
+    <div class="wrap">
+      <h2>Donate Today</h2>
+      <p>Your contribution funds programmes on the ground. Every rupee makes a difference.</p>
+      <a class="btn" href="#contact">Donate Now</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <a href="#home" class="logo">Hope For All</a>
+      <p>NGO working in education, health, livelihood, and WASH. Transparent, accountable, and focused on lasting change.</p>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <a href="#causes">Causes</a>
+      <a href="#process">How We Work</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>📧 info@hopeforall.org</p>
+    </div>
+    <div class="copy">&copy; 2026 Hope For All. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('nav');
+  if (menuBtn && nav) {
+    function closeMenu() { menuBtn.classList.remove('active'); nav.classList.remove('active'); document.body.style.overflow = ''; }
+    menuBtn.addEventListener('click', function() {
+      menuBtn.classList.toggle('active');
+      nav.classList.toggle('active');
+      document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
+  }
+});
+</script>
+</body>
+</html>
